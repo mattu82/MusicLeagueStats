@@ -1,16 +1,39 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap");
 @import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css");
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
-@import url("https://app.musicleague.com/style-1.1.9.css");
 
 body {
 	padding-top: 0;
 }
 
+/* Sticky Menu Bar */
+nav.sticky-menu {
+    position: sticky;
+    top: 0;
+    z-index: 10000; /* Keeps the menu above other content */
+    background: linear-gradient(90deg, #fff 0%, var(--c-ml-light-purple) 100%);
+}
+
+a {
+    color: var(--c-ml-purple);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--c-ml-fuschia);
+}
+
+
 table {
     border-spacing: 0;
     width: 100%;
     border: 1px solid #ddd;
+}
+
+caption {
+    caption-side: top;
+    text-align: center;
+    font-weight: bold;
 }
 
 th {
@@ -19,12 +42,191 @@ th {
 
 th, td {
     text-align: left;
-    padding-left: 16;
-    padding-right: 16;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
 tr:nth-child(even) {
-    background-color: #f2f2f2
+    background-color: var(--c-ml-light-purple)
 }
 
+
+
+
+
+
+
+
+
+
+:root {
+    --c-ml-purple: #9E00C4;
+    --c-ml-fuschia: #C40088;
+    --c-ml-blue: #0088C4;
+    --c-ml-light-purple: #F5E6F9;
+    --c-ml-turquoise: #00C4A3;
+    --c-ml-rank-1: #C9B037;
+    --c-ml-rank-2: #B4B4B4;
+    --c-ml-rank-3: #AD8A56;
+}
+
+.fs-p6em {
+    font-size: 0.6em;
+}
+
+.fs-p7em {
+    font-size: 0.7em;
+}
+
+.fs-p8em {
+    font-size: 0.8em;
+}
+
+.ws-pre-wrap {
+    white-space: pre-wrap;
+}
+
+.bg-fuschia {
+    background-color: var(--c-ml-fuschia) !important;
+}
+
+.text-fuschia {
+    color: var(--c-ml-fuschia) !important;
+}
+
+.text-blue {
+    color: var(--c-ml-blue) !important;
+}
+
+.bg-light-purple {
+    background-color: var(--c-ml-light-purple) !important;
+}
+
+.bg-purple {
+    background-color: var(--c-ml-purple) !important;
+}
+
+.bg-hover-purple:hover {
+    background-color: var(--c-ml-purple) !important;
+}
+
+.border-purple {
+    border-color: var(--c-ml-purple) !important;
+}
+
+.text-purple {
+    color: var(--c-ml-purple) !important;
+}
+
+.text-hover-white:hover {
+    color: white !important;
+}
+
+.bg-turquoise {
+    background-color: var(--c-ml-turquoise) !important;
+}
+
+.border-turquoise {
+    border-color: var(--c-ml-turquoise) !important;
+}
+
+.text-turquoise {
+    color: var(--c-ml-turquoise) !important;
+}
+
+.htmx-indicator:not(.persistent):not(.htmx-request) {
+    display: none;
+}
+
+.htmx-indicator.persistent:not(.htmx-request) {
+    opacity: 0;
+    transition-delay: 3s;
+}
+
+.htmx-indicator.persistent.htmx-request {
+    opacity: 1;
+    transition-delay: 0s;
+    transition-duration: 0s;
+    /*transition-duration: 1s;*/
+    /*transition-property: opacity;*/
+}
+
+
+
+.navbar.navbar-dark:not(.fixed-bottom):not(.fixed-top) {
+    position: static !important;
+}
+
+.safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+}
+
+.pointer:hover {
+    cursor: pointer;
+}
+
+.rank-1 {
+    border-color: var(--c-ml-rank-1);
+    color: var(--c-ml-rank-1);
+}
+
+.rank-2 {
+    border-color: var(--c-ml-rank-2);
+    color: var(--c-ml-rank-2);
+}
+
+.rank-3 {
+    border-color: var(--c-ml-rank-3);
+    color: var(--c-ml-rank-3);
+}
+
+#current-leagues .card .card-footer.outstanding {
+    background-color: var(--c-ml-light-purple) !important;
+    color: var(--c-ml-purple) !important;
+}
+
+body {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.ad {
+    width: auto;
+    box-sizing: content-box;
+    margin: 0 10px;
+}
+
+.ad-content {
+    margin: 10px auto;
+}
+
+.container.has-ads #main {
+    padding: 0 180px;
+}
+
+@media (max-width: 992px) {
+    .container.has-ads #main {
+        --bs-gutter-x: 1.5rem;
+        padding: 0 calc(var(--bs-gutter-x)* .5);
+    }
+}
+
+@media (min-width: 992px) {
+    .ad-content {
+        display: none;
+    }
+}
+
+/* Floating video ad - ensure it doesn't interfere with UI elements */
+#nitro-floating-video {
+    z-index: 1000 !important;
+}
+
+/* Ensure offcanvas elements stay above floating video ad */
+.offcanvas {
+    z-index: 1050 !important;
+}
+
+.offcanvas-backdrop {
+    z-index: 1040 !important;
+}
 

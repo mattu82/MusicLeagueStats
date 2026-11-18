@@ -1,6 +1,27 @@
-function sortTable(n) {
-    var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
-    table = document.getElementById("myTable");
+const allowPaint = () => new Promise(resolve => setTimeout(resolve, 0));
+
+async function sortTable(t,n) {
+    var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0, maxi = 0;
+    table = document.getElementById(t);
+
+    for (hn = 0; hn <= 9; hn++) {
+        hntemp = document.getElementById(t +"h" + hn);
+        if (hntemp) {
+            if (hntemp.textContent.endsWith(" 🔼") || hntemp.textContent.endsWith(" 🔽")) {
+                hntemp.textContent = hntemp.textContent.slice(0, -3);
+            }
+        }
+    }
+
+
+
+    header = document.getElementById(t + "h" + n);
+    temp = header.textContent;
+    //header.textContent = "SORTING";
+    //await allowPaint();
+    lastupdate = Date.now();
+
+
     switching = true;
     //Set the sorting direction to ascending:
     dir = "asc";
@@ -35,6 +56,17 @@ function sortTable(n) {
                 }
             }
         }
+
+        if (i > maxi) {
+            maxi = i;
+
+            if (Date.now() - lastupdate > 1000) {
+                header.textContent = ((maxi/rows.length)**2*100).toFixed(0) + "%";
+                await allowPaint();
+                lastupdate = Date.now();
+            }
+        }
+
         if (shouldSwitch) {
             /*If a switch has been marked, make the switch
             and mark that a switch has been done:*/
@@ -48,7 +80,12 @@ function sortTable(n) {
             if (switchcount == 0 && dir == "asc") {
                 dir = "desc";
                 switching = true;
+                maxi = 0;
             }
         }
     }
+
+    if (dir == "asc") { temp += " 🔼"; } else { temp += " 🔽"; }
+
+    header.textContent = temp;
 }
